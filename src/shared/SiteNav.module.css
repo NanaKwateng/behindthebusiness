@@ -1,0 +1,198 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 20;
+  color: var(--white);
+  transition: color 0.4s var(--ease);
+}
+.nav[data-theme="white"] {
+  color: var(--ink);
+}
+.hidden {
+  opacity: 0;
+}
+
+.logo {
+  position: absolute;
+  left: var(--edge);
+  top: calc(31 * var(--u));
+  display: block;
+  font-size: calc(17 * var(--fit) * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pill {
+  position: absolute;
+  left: 50%;
+  top: calc(20 * var(--u));
+  transform: translateX(-50%);
+  display: flex;
+  gap: calc(31 * var(--u));
+  padding: calc(16 * var(--u)) calc(20 * var(--u));
+  border-radius: 100px;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  box-shadow: inset 0 2px 2px var(--glass-shine);
+  white-space: nowrap;
+}
+
+.link {
+  position: relative;
+  display: block;
+  font-size: var(--nav-size);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-box: trim-both cap alphabetic;
+  transition: opacity 0.2s var(--ease);
+}
+.link:hover {
+  opacity: 0.6;
+}
+.link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: calc(100% + 4 * var(--u));
+  width: calc(12 * var(--u));
+  height: 1px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.right {
+  position: absolute;
+  top: calc(22 * var(--u));
+  right: var(--edge);
+  display: flex;
+  gap: calc(8 * var(--u));
+}
+
+.glass {
+  display: inline-flex;
+  align-items: center;
+  height: calc(39 * var(--u));
+  border-radius: 100px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 2px 2px var(--glass-shine);
+  backdrop-filter: blur(20px);
+  transition: opacity 0.2s var(--ease);
+}
+.glass:hover {
+  opacity: 0.8;
+}
+.account {
+  gap: calc(3.9 * var(--u));
+  padding: 0 calc(12 * var(--u)) 0 calc(8 * var(--u));
+}
+.menuBtn {
+  display: none;
+  padding: 0 calc(16 * var(--u));
+}
+
+.icon {
+  width: calc(23 * var(--u));
+  height: calc(23 * var(--u));
+  background: currentColor;
+  mask: url("https://assets.uberdesigner.ai/portale/icon-account.svg") no-repeat center / contain;
+}
+
+.ui {
+  display: block;
+  font-size: var(--ui-size);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  height: calc(39 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  border-radius: 100px;
+  background: var(--white);
+  color: var(--ink-header);
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.4s var(--ease),
+    color 0.4s var(--ease);
+}
+.cta:hover {
+  transform: scale(1.03);
+}
+.nav[data-theme="white"] .cta {
+  background: var(--ink-button);
+  color: var(--white);
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  display: none;
+  background: var(--white);
+  color: var(--ink);
+  padding: calc(120 * var(--u)) var(--edge) var(--edge);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s var(--ease),
+    visibility 0.4s;
+}
+.menu[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+.menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
+}
+.menu a {
+  display: block;
+  font-size: var(--display-size);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.menu a[aria-current="page"] {
+  color: var(--steel);
+}
+
+@media (max-width: 1023px) {
+  .logo {
+    top: calc(31.5 * var(--u));
+  }
+  .pill,
+  .account {
+    display: none;
+  }
+  .menuBtn {
+    display: inline-flex;
+  }
+  .menu {
+    display: block;
+  }
+  .right {
+    top: calc(20 * var(--u));
+  }
+  .cta {
+    height: calc(38 * var(--u));
+  }
+}
+
+@supports not (text-box: trim-both cap alphabetic) {
+  .link,
+  .ui {
+    margin-block: calc(-0.6em + 0.35em) calc(-0.6em + 0.36em);
+  }
+}

@@ -1,0 +1,63 @@
+.section {
+  position: relative;
+  z-index: 1;
+  height: max(100svh, calc(900 * var(--u)));
+  color: var(--graphite);
+}
+
+.headline {
+  position: absolute;
+  left: var(--edge);
+  top: calc(172.55 * var(--u));
+}
+
+.text {
+  position: absolute;
+  right: var(--edge);
+  top: calc(189 * var(--u));
+  width: var(--col);
+}
+
+.cards {
+  --cu: var(--u);
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: calc(43 * var(--u));
+  display: flex;
+  justify-content: space-between;
+}
+.cardWrap {
+  flex: 0 1 calc(448 * var(--u));
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .section {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+    padding: calc(110 * var(--u)) var(--edge) var(--edge);
+  }
+  .headline,
+  .text,
+  .cards {
+    position: static;
+  }
+  .text {
+    width: 100%;
+    margin-top: calc(28 * var(--u));
+  }
+  .cards {
+    --cu: calc(100cqw / 448);
+    flex-direction: column;
+    gap: calc(20 * var(--u));
+    margin-top: calc(40 * var(--u));
+    container-type: inline-size;
+    align-self: stretch;
+  }
+  .cardWrap {
+    flex: none;
+  }
+}

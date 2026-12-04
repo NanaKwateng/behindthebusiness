@@ -1,0 +1,52 @@
+.root {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+}
+
+.wordmark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(1351 * var(--u));
+  transform: translate(-50%, -50%);
+  opacity: 0.15;
+  color: var(--steel);
+}
+.wordmark svg {
+  width: 100%;
+  height: auto;
+}
+
+.counter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--counter-size);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-box: trim-both cap alphabetic;
+}
+
+@media (max-width: 1023px) {
+  .wordmark {
+    width: calc(100% - 2 * var(--edge));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark,
+  .counter {
+    display: none;
+  }
+}
+
+@supports not (text-box: trim-both cap alphabetic) {
+  .counter {
+    margin-top: 0;
+  }
+}

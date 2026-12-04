@@ -1,0 +1,70 @@
+/* Scoped to .why (the scene only) so it can't clash with the site's own --u / --edge / --ink. */
+.why {
+  --u: min(100vw / 1440, 100svh / 760);
+  --edge: calc(40 * var(--u));
+
+  --bg: #fafafa;
+  --ink: #1f2022;
+  --muted: #a4a4a4;
+  --number: #b2b2b2;
+  --blue: #61a6f6;
+  --white: #ffffff;
+  --line: #d9d9d9;
+  --hud: #d8fdff;
+  --hud-glow: #5fd3ff;
+  --glow-core: #d9ffff;
+
+  --display-size: calc(72 * var(--u));
+  --text-size: calc(18 * var(--u));
+  --text-lh: calc(21 * var(--u));
+  --card-title-size: calc(24 * var(--u));
+  --card-title-lh: calc(29 * var(--u));
+  --small-size: calc(14 * var(--u));
+
+  --r-callout: calc(40 * var(--u));
+  --r-image: calc(20 * var(--u));
+  --r-card: calc(28 * var(--u));
+  --r-dot: calc(4 * var(--u));
+  --r-pill: 99px;
+
+  --lens-h: calc(480 * var(--u));
+  --lens-step: calc(170 * var(--u));
+
+  --hover: 200ms;
+  --card-t: 300ms;
+  --curve: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-stretch: 91%;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+@media (max-width: 1023px) {
+  .why {
+    --u: min(100vw / 415, 100svh / 760);
+    --edge: calc(20 * var(--u));
+    --display-size: calc(40 * var(--u));
+    --text-size: calc(16 * var(--u));
+    --text-lh: calc(19 * var(--u));
+    --card-title-size: calc(20 * var(--u));
+    --card-title-lh: calc(24 * var(--u));
+    --r-card: calc(24 * var(--u));
+    --lens-h: calc(280 * var(--u));
+    --lens-step: calc(78 * var(--u));
+  }
+}
+
+/* zero specificity, so the modules always win */
+:where(.why, .why *, .why *::before, .why *::after) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:where(.why a) {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.why h1, .why h2, .why h3) {
+  font: inherit;
+}

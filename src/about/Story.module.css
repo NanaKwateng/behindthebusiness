@@ -1,0 +1,224 @@
+/* The story sections after section 2. They sit on the white the tiles have left behind. */
+.story {
+  position: relative;
+  z-index: 1;
+  color: var(--graphite);
+  --cu: var(--u);
+}
+
+.section,
+.beliefsSection,
+.closing {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: calc(60 * var(--u));
+  padding: calc(110 * var(--u)) var(--edge);
+  border-top: 1px solid rgba(59, 59, 59, 0.12);
+}
+
+.title {
+  font-family: var(--sans);
+  font-size: calc(80 * var(--u));
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.tl {
+  display: block;
+  line-height: 1;
+}
+.sf {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: calc(98 * var(--u));
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(28 * var(--u));
+  max-width: calc(640 * var(--u));
+}
+.lead {
+  font-size: calc(26 * var(--u));
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.text {
+  font-size: calc(19.2 * var(--u));
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+.quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: calc(46 * var(--u));
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--blue-deep);
+  padding: calc(8 * var(--u)) 0;
+}
+
+.chapters {
+  display: flex;
+  flex-direction: column;
+}
+.chapter {
+  display: grid;
+  grid-template-columns: calc(56 * var(--u)) 1fr;
+  gap: calc(16 * var(--u));
+  padding: calc(28 * var(--u)) 0;
+  border-top: 1px solid rgba(59, 59, 59, 0.14);
+}
+.chapter:last-child {
+  border-bottom: 1px solid rgba(59, 59, 59, 0.14);
+}
+.num {
+  font-size: calc(16.8 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--blue);
+}
+.chapterTitle {
+  font-size: calc(28 * var(--u));
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: calc(12 * var(--u));
+  color: var(--ink);
+}
+
+.beliefsSection {
+  display: block;
+}
+.beliefsTitle {
+  margin-bottom: calc(60 * var(--u));
+}
+.beliefs {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(20 * var(--u));
+}
+.beliefWrap {
+  flex: 0 1 calc(448 * var(--u));
+  min-width: 0;
+}
+.beliefsNote {
+  max-width: calc(640 * var(--u));
+  margin-top: calc(48 * var(--u));
+}
+
+.closing {
+  padding-bottom: calc(150 * var(--u));
+}
+.closingTitle {
+  font-family: var(--sans);
+  font-size: calc(80 * var(--u));
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.closingBody {
+  display: flex;
+  flex-direction: column;
+  gap: calc(24 * var(--u));
+  max-width: calc(640 * var(--u));
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(20 * var(--u));
+  margin-top: calc(16 * var(--u));
+}
+.cta {
+  display: inline-flex;
+  height: calc(47 * var(--u));
+  color: var(--white);
+  transition: transform 0.2s var(--ease);
+}
+.cta:hover {
+  transform: scale(1.03);
+}
+.ctaPill {
+  display: flex;
+  align-items: center;
+  padding: 0 calc(18 * var(--u));
+  border-radius: 100px;
+  background: var(--ink);
+  font-size: var(--body-size);
+  letter-spacing: -0.03em;
+}
+.ctaCircle {
+  display: grid;
+  place-items: center;
+  width: calc(47 * var(--u));
+  border-radius: 50%;
+  background: var(--ink);
+}
+.arrow {
+  width: calc(11.85 * var(--u));
+  height: calc(11.85 * var(--u));
+}
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  height: calc(47 * var(--u));
+  padding: 0 calc(18 * var(--u));
+  border-radius: 100px;
+  border: 1px solid var(--graphite);
+  font-size: var(--body-size);
+  letter-spacing: -0.03em;
+  transition: transform 0.2s var(--ease);
+}
+.ghost:hover {
+  transform: scale(1.03);
+}
+
+@media (max-width: 1023px) {
+  .section,
+  .closing {
+    grid-template-columns: 1fr;
+    gap: calc(32 * var(--u));
+    padding: calc(70 * var(--u)) var(--edge);
+  }
+  .beliefsSection {
+    padding: calc(70 * var(--u)) var(--edge);
+  }
+  .title,
+  .closingTitle {
+    font-size: calc(48 * var(--u));
+  }
+  .sf {
+    font-size: calc(58.5 * var(--u));
+  }
+  .lead {
+    font-size: calc(21 * var(--u));
+  }
+  .text {
+    font-size: calc(17 * var(--u));
+  }
+  .quote {
+    font-size: calc(32 * var(--u));
+  }
+  .chapterTitle {
+    font-size: calc(22 * var(--u));
+  }
+  .beliefs {
+    --cu: calc(100cqw / 448);
+    flex-direction: column;
+    container-type: inline-size;
+  }
+  .beliefWrap {
+    flex: none;
+  }
+  .ctaPill,
+  .ghost {
+    font-size: calc(15.3 * var(--u));
+  }
+}

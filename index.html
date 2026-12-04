@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Behind the Business — Virtual Professionals Behind Your Business</title>
+    <meta
+      name="description"
+      content="Behind the Business connects growing businesses with skilled, reliable virtual professionals who take meaningful work off your plate, so you can focus on what matters most."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Instrument+Serif:ital@1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+  href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@1&display=swap"
+  rel="stylesheet"
+/>
+    <script>
+      // The images are loaded with fetch(), so they are preloaded with as="fetch".
+      // Only the images of the page being opened are preloaded.
+      
+       (function () {
+  var base = "https://assets.uberdesigner.ai/";
+  var h = location.hash;
+  var list = /about-us/.test(h)
+    ? ["lucid/night.webp", "lucid/hand.webp", "lucid/day.webp"]
+    : /why-work-with-us/.test(h)
+      ? ["lucent/portrait.webp"]
+      : /^(#\/?(home)?)?$/.test(h)
+        ? ["portale/desert.webp", "portale/bank-card.webp"]
+        : [];
+  list.forEach(function (f) {
+    var l = document.createElement("link");
+    l.rel = "preload";
+    l.as = "fetch";
+    l.crossOrigin = "anonymous";
+    l.href = base + f;
+    document.head.appendChild(l);
+  });
+})();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

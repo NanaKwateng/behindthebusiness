@@ -1,0 +1,88 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* the 1920 x 1080 comp, fitted to the viewport like object-fit: cover (transform set from JS) */
+.comp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+}
+.handOuter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.hand {
+  position: relative;
+  width: 1084.6px;
+  height: 886.2px;
+}
+.hand img {
+  width: 100%;
+  height: 100%;
+}
+.press {
+  position: absolute;
+  left: 241.7px;
+  top: 12.35px;
+  width: 98.4px;
+  height: 173.7px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.88);
+  filter: blur(6.7px);
+  mix-blend-mode: soft-light;
+}
+
+.counter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(53 * var(--u));
+  color: var(--white);
+  font-size: var(--counter-size);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+.num {
+  display: inline-block;
+  width: 3.35em;
+  text-align: center;
+}
+
+.hidden {
+  position: absolute;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+}
+
+@supports not (text-box: trim-both cap alphabetic) {
+  .counter {
+    margin: -0.15em 0 -0.14em;
+  }
+}

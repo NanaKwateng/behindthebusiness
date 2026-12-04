@@ -1,0 +1,205 @@
+.hero {
+  position: relative;
+  height: 100svh;
+}
+.r {
+  opacity: 0; /* the intro reveals it */
+}
+.blue {
+  color: var(--blue);
+}
+.muted {
+  color: var(--muted);
+}
+
+.top {
+  position: absolute;
+  left: var(--edge);
+  top: calc(144 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+}
+.eyebrow {
+  font-size: var(--text-size);
+  line-height: var(--text-lh);
+  color: var(--muted);
+}
+.h1 {
+  font-size: var(--display-size);
+  line-height: 0.9;
+  font-weight: 400;
+  font-stretch: 90%;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.callout {
+  position: absolute;
+  right: var(--edge);
+  top: calc(144 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+.card {
+  width: calc(280 * var(--u));
+  height: calc(226 * var(--u));
+  padding: calc(20 * var(--u));
+  border-radius: var(--r-callout);
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(20 * var(--u));
+}
+.cardRow {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(4 * var(--u));
+}
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  font-size: var(--text-size);
+  line-height: var(--text-lh);
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  height: calc(48 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  border-radius: var(--r-pill);
+  background: var(--blue);
+  color: var(--white);
+  transition: transform var(--hover) var(--curve);
+}
+.more:hover {
+  transform: scale(1.03);
+}
+.moreLabel {
+  font-size: var(--small-size);
+  line-height: 1;
+}
+.more img {
+  width: calc(10.8536 * var(--u));
+  height: calc(10.8536 * var(--u));
+}
+.eye {
+  display: block;
+  width: 100%;
+  height: calc(118 * var(--u));
+  border-radius: var(--r-image);
+  object-fit: cover;
+}
+.pager {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+}
+.pip {
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  border-radius: var(--r-dot);
+  background: var(--line);
+}
+.pipOn {
+  height: calc(16 * var(--u));
+  background: var(--blue);
+}
+
+.bottom {
+  position: absolute;
+  left: var(--edge);
+  bottom: calc(40 * var(--u));
+  width: calc(431 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(28 * var(--u));
+}
+.body {
+  font-size: var(--text-size);
+  line-height: var(--text-lh);
+}
+.buttons {
+  display: flex;
+  gap: calc(12 * var(--u));
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: calc(53 * var(--u));
+  border-radius: var(--r-pill);
+  font-size: var(--text-size);
+  line-height: var(--text-lh);
+  white-space: nowrap;
+  transition: transform var(--hover) var(--curve);
+}
+.btn:hover {
+  transform: scale(1.03);
+}
+.primary {
+  padding: 0 calc(20 * var(--u));
+  background: var(--blue);
+  color: var(--white);
+}
+.outline {
+  padding: 0 calc(24 * var(--u));
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+
+.scroll {
+  position: absolute;
+  right: var(--edge);
+  bottom: calc(40 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  font-size: var(--text-size);
+  line-height: var(--text-lh);
+}
+.circle {
+  display: grid;
+  place-items: center;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--muted);
+  font-family: system-ui, sans-serif; /* Instrument Sans has no arrows */
+  font-size: calc(18 * var(--u));
+}
+
+@media (max-width: 1023px) {
+  .top {
+    top: calc(96 * var(--u));
+    right: var(--edge);
+  }
+  .eyebrow {
+    font-size: var(--small-size);
+    line-height: calc(17 * var(--u));
+  }
+  .callout,
+  .scroll {
+    display: none;
+  }
+  .bottom {
+    right: var(--edge);
+    width: auto;
+    bottom: calc(24 * var(--u));
+    gap: calc(20 * var(--u));
+  }
+  .btn {
+    height: calc(47 * var(--u));
+  }
+  .primary {
+    padding: 0 calc(18 * var(--u));
+  }
+  .outline {
+    padding: 0 calc(22 * var(--u));
+  }
+}

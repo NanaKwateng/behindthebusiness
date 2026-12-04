@@ -1,0 +1,47 @@
+/* Design tokens: about-us (the "lucid" system). */
+.theme-lucid {
+  --night: #02071c;
+  --white: #ffffff;
+  --ink: #161616;
+  --graphite: #3b3b3b;
+  --sky: #7fb5e8;
+  --blue: #40a3ff;
+  --blue-deep: #006fff;
+  --blue-pale: #a6d4ff;
+  --card-top: #f6f6f6;
+  --card-bottom: #eaeaea;
+  --muted: #898989;
+  --rule: #888888;
+  --glass: rgba(102, 102, 102, 0.3);
+  --glass-button: rgba(255, 255, 255, 0.15);
+  --shade: rgba(0, 0, 0, 0.15);
+  --fog-tint: rgba(217, 217, 217, 0.15);
+  --glow-core: rgba(255, 217, 200, 0.95);
+  --glow-edge: rgba(232, 160, 190, 0.45);
+
+  --sans: "Geist", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+
+  --u: min(calc(100vw / 1440), calc(100svh / 800));
+  --edge: calc(28 * var(--u));
+  --col: calc(331 * var(--u));
+  --radius-card: calc(28 * var(--u));
+
+  --display-size: calc(115 * var(--u));
+  --serif-size: calc(140 * var(--u));
+  --body-size: calc(15.3 * var(--u));
+  --body-leading: calc(18.4 * var(--u));
+  --discover-size: calc(17.2 * var(--u));
+  --counter-size: calc(26 * var(--u));
+
+  font-family: var(--sans);
+}
+
+@media (max-width: 1023px) {
+  .theme-lucid {
+    --u: min(calc(100vw / 415), calc(100svh / 760));
+    --edge: calc(20 * var(--u));
+    --display-size: calc(48 * var(--u));
+    --serif-size: calc(58.5 * var(--u));
+  }
+}
